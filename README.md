@@ -1,176 +1,59 @@
-# Portefólio Pessoal Full-Stack
+# Luís Diogo · Portefólio
 
-🌐 **Live Demo:** https://portfolio-oficial-three.vercel.app
+Portefólio pessoal onde apresento os meus projetos e o meu percurso em Engenharia Informática. O site combina uma interface em **Next.js** com uma API em **FastAPI** para o formulário de contacto.
 
-![Next.js](https://img.shields.io/badge/Next.js-000?logo=nextdotjs)
-![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white)
-![FastAPI](https://img.shields.io/badge/FastAPI-009688?logo=fastapi&logoColor=white)
-![Python](https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white)
-![Vercel](https://img.shields.io/badge/Vercel-000?logo=vercel)
-![Render](https://img.shields.io/badge/Render-46E3B7)
+**[Abrir o portefólio](https://portfolio-oficial-three.vercel.app)** · [GitHub do autor](https://github.com/luisdiogo15)
 
-Projeto de portefólio pessoal com frontend em Next.js (TypeScript) e backend em FastAPI, incluindo formulário de contacto com envio real de emails através da Resend API.
+## Como está montado
 
----
+| Parte | Tecnologias | Código |
+| --- | --- | --- |
+| Site | Next.js, React, TypeScript e Tailwind CSS | [app/](app/) |
+| Conteúdos | Textos, projetos e ligações num ficheiro central | [app/data/siteContent.ts](app/data/siteContent.ts) |
+| API de contacto | FastAPI, Pydantic e Resend | [backend/main.py](backend/main.py) |
 
-## Stack
+O navegador envia o formulário para a API, que valida os dados e pede à Resend para entregar a mensagem. A chave da Resend fica no servidor. O projeto não usa base de dados.
 
-**Frontend**
-- Next.js
-- TypeScript
-- React
-- Tailwind CSS
+## Executar localmente
 
-**Backend**
-- FastAPI
-- Python
-- Pydantic
+### Site
 
-**Serviços**
-- Vercel (frontend)
-- Render (backend)
-- Resend (envio de emails)
+Na raiz do repositório, com Node.js e npm instalados:
 
----
-
-## Estrutura do projeto
-
-- `app/` → frontend Next.js  
-- `app/components/` → componentes da interface  
-- `app/data/siteContent.ts` → textos do site  
-- `backend/main.py` → API FastAPI  
-- `backend/requirements.txt` → dependências Python  
-- `backend/.env.example` → exemplo de variáveis de ambiente  
-
----
-
-## Desenvolvimento local
-
-### Frontend
-
-```bash
-cd ~/portfolio-oficial
-npm install
+~~~sh
+npm ci
 npm run dev -- --webpack
+~~~
 
-### Backend
+Abre [localhost:3000](http://localhost:3000). Para ver as páginas do portefólio não precisas de iniciar a API. Para testar o formulário, segue também o passo abaixo.
 
-```bash
-cd ~/portfolio-oficial/backend
+### API de contacto
+
+Num segundo terminal, a partir da raiz do repositório:
+
+~~~sh
+cd backend
 python3 -m venv .venv
 source .venv/bin/activate
-pip install -r requirements.txt
+python -m pip install -r requirements.txt
 uvicorn main:app --reload --port 8000
-```
+~~~
 
-## Variáveis de ambiente
+O comando de ativação acima é para macOS/Linux. Confirma que a API está a responder com `curl http://localhost:8000/health`. A resposta esperada é `{"status":"ok"}`. Este teste verifica a API, não o envio de email.
 
-### Frontend (Vercel ou local)
+| Variável | Onde configurar | Para que serve |
+| --- | --- | --- |
+| `NEXT_PUBLIC_API_BASE_URL` | Frontend, no ambiente ou em `.env.local` | URL da API; o valor local por omissão é `http://localhost:8000`. |
+| `BACKEND_CORS_ORIGINS` | Ambiente do backend | Origens autorizadas, separadas por vírgulas. Por omissão, `http://localhost:3000`. |
+| `RESEND_API_KEY` | Apenas no ambiente do backend | Chave necessária para enviar mensagens. |
+| `CONTACT_TO_EMAIL` | Ambiente do backend | Endereço que recebe as mensagens do formulário. |
 
-- `NEXT_PUBLIC_API_BASE_URL`
-- Exemplo local:
+Define as variáveis do backend antes de arrancar ou reiniciar a API. Não guardes a chave no Git.
 
-```bash
-NEXT_PUBLIC_API_BASE_URL=http://localhost:8000
-```
+## Publicar
 
-### Backend (Render ou local)
+1. **Render:** cria um serviço Python com `backend` como diretório raiz. Usa `pip install -r requirements.txt` como comando de build e `uvicorn main:app --host 0.0.0.0 --port $PORT` para arrancar. Configura as variáveis do backend no serviço.
+2. **Vercel:** importa o repositório como Next.js e define `NEXT_PUBLIC_API_BASE_URL` com o endereço HTTPS do backend.
+3. **Ligação entre os dois:** põe a origem final do site na Vercel em `BACKEND_CORS_ORIGINS` no Render. Confirma `GET /health` antes de testar o formulário.
 
-- `BACKEND_CORS_ORIGINS` (origens separadas por vírgula)
-- Exemplo:
-
-```bash
-BACKEND_CORS_ORIGINS=http://localhost:3000,https://teu-projeto.vercel.app
-RESEND_API_KEY=re_xxxxxxxxxxxxxxxxx
-CONTACT_TO_EMAIL=teuemail@gmail.com
-```
-
-## Endpoints backend
-
-- `GET /health` → `{ "status": "ok" }`
-- `POST /contact` → recebe `{ nome, email, mensagem }` e envia um email através da **Resend API**
-
----
-
-## Deploy: Frontend na Vercel + Backend no Render (plano gratuito)
-
-### 1) Publicar código
-
-```bash
-cd ~/portfolio-oficial
-git add .
-git commit -m "deploy: portfolio vercel + render"
-git push
-```
-
-### 2) Deploy do backend no Render
-
-1. Criar `Web Service` no Render a partir do repositório.
-2. Configurar:
-- Root Directory: `backend`
-- Runtime: `Python 3`
-- Build Command:
-
-```bash
-pip install -r requirements.txt
-```
-
-- Start Command:
-
-```bash
-uvicorn main:app --host 0.0.0.0 --port $PORT
-```
-
-3. Adicionar variável de ambiente no Render:
-
-```bash
-BACKEND_CORS_ORIGINS=http://localhost:3000,https://teu-projeto.vercel.app
-```
-
-4. Após deploy, validar saúde da API:
-
-```bash
-curl https://teu-backend.onrender.com/health
-```
-
-Resposta esperada:
-
-```json
-{"status":"ok"}
-```
-
-### 3) Deploy do frontend na Vercel
-
-1. Importar o mesmo repositório na Vercel.
-2. Framework: Next.js (auto-detetado).
-3. Definir variável de ambiente do projeto na Vercel:
-
-```bash
-NEXT_PUBLIC_API_BASE_URL=https://teu-backend.onrender.com
-```
-
-4. Fazer deploy.
-
-### 4) Ajustar CORS final no Render
-
-Depois de teres a URL final da Vercel, atualizar no Render:
-
-```bash
-BACKEND_CORS_ORIGINS=http://localhost:3000,https://teu-projeto.vercel.app
-```
-
-Reiniciar/redeploy do serviço no Render.
-
-### 5) Teste fim-a-fim
-
-1. Abrir frontend na Vercel.
-2. Enviar formulário de contacto.
-3. Confirmar resposta de sucesso.
-4. Se falhar por CORS, rever `BACKEND_CORS_ORIGINS`.
-
-## Notas
-
-- O formulário mantém validação no frontend.
-- O backend valida payload com Pydantic (`BaseModel`) e email com `EmailStr`.
-- O backend nesta fase não usa base de dados.
-- Em plano gratuito no Render, pode existir "cold start".
+`POST /contact` recebe os campos `nome`, `email` e `mensagem`. O envio real depende das credenciais e permissões da conta Resend.
