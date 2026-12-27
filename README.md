@@ -6,7 +6,7 @@ Portefólio pessoal de Engenharia Informática, com projetos pessoais e académi
 
 ## Tecnologias
 
-Next.js, React, TypeScript e CSS. O conteúdo dos projetos está centralizado em `app/data/siteContent.ts`. As ilustrações do FitTrack e do Madeira Tourist Guide são conceptuais, não capturas reais das aplicações. Os respetivos repositórios continuam privados.
+Next.js, React, TypeScript e CSS. O conteúdo dos projetos está centralizado em `app/data/siteContent.ts`. As ilustrações animadas dos projetos são conceptuais, não capturas reais das aplicações; representam os conceitos e as funcionalidades de cada projeto. Os respetivos repositórios continuam privados.
 
 ## Executar localmente
 

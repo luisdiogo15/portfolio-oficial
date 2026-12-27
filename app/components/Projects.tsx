@@ -1,4 +1,5 @@
 import { academic, featured, type Project } from "../data/siteContent";
+import { AcademicPreview } from "./AcademicPreview";
 
 function FitTrackPreview() {
   return (
@@ -62,10 +63,6 @@ function Details({ project }: { project: Project }) {
   return <details className="project-details"><summary>Notas técnicas <span aria-hidden="true">+</span></summary><p>{project.details}</p></details>;
 }
 
-const symbols: Record<Project["visual"], string> = {
-  fittrack: "↗", madeira: "⌖", game: "◈", market: "▦", football: "◎", airport: "✈", clinic: "✚", portfolio: "&lt;/&gt;",
-};
-
 export function Projects() {
   return (
     <section id="projetos" className="wrap section" aria-labelledby="projects-title">
@@ -75,7 +72,7 @@ export function Projects() {
       </div>
       <div className="featured-grid">
         {featured.map(project => (
-          <article className="featured-card reveal" key={project.title}>
+          <article className="featured-card reveal" data-visual={project.visual} key={project.title}>
             {project.visual === "fittrack" ? <FitTrackPreview /> : <MadeiraPreview />}
             <div className="project-content">
               <p className="project-status"><span className="status-dot" />{project.status}</p>
@@ -94,18 +91,17 @@ export function Projects() {
       </div>
       <div className="academic-grid">
         {academic.map(project => (
-          <article className="academic-card reveal" key={project.title}>
-            <div className="academic-card-top">
-              <span className={"project-symbol symbol-" + project.visual} aria-hidden="true">{project.visual === "portfolio" ? "</>" : symbols[project.visual]}</span>
-              {project.url && <a className="project-arrow" href={project.url} target="_blank" rel="noopener noreferrer" aria-label={"Ver código de " + project.title}>↗</a>}
+          <article className="academic-card reveal" data-visual={project.visual} key={project.title}>
+            <AcademicPreview visual={project.visual} />
+            <div className="academic-content">
+              <p className="academic-status">{project.status}</p>
+              <h3>{project.title}</h3>
+              <p className="academic-subtitle">{project.subtitle}</p>
+              <p className="project-description">{project.description}</p>
+              <TechTags stack={project.stack} />
+              <Details project={project} />
+              {project.url && <a className="text-link code-link" href={project.url} target="_blank" rel="noopener noreferrer" aria-label={"Ver código de " + project.title}>Ver código <span aria-hidden="true">↗</span></a>}
             </div>
-            <p className="academic-status">{project.status}</p>
-            <h3>{project.title}</h3>
-            <p className="academic-subtitle">{project.subtitle}</p>
-            <p className="project-description">{project.description}</p>
-            <TechTags stack={project.stack} />
-            <Details project={project} />
-            {project.url && <a className="text-link code-link" href={project.url} target="_blank" rel="noopener noreferrer">Ver código <span aria-hidden="true">↗</span></a>}
           </article>
         ))}
       </div>
