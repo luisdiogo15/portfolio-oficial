@@ -1,33 +1,111 @@
-import { siteContent } from "../data/siteContent";
+import { academic, featured, type Project } from "../data/siteContent";
+
+function FitTrackPreview() {
+  return (
+    <div className="project-preview fit-preview" aria-label="Ilustração conceptual da aplicação FitTrack" role="img">
+      <div className="fit-window">
+        <div className="mock-top"><strong>fit<span>track.</span></strong><span>Treino</span></div>
+        <div className="mock-caption">A tua evolução</div>
+        <div className="mock-chart">
+          {[32, 45, 37, 64, 53, 78, 91].map((value, i) => <i key={i} style={{ "--bar-height": value + "%" } as React.CSSProperties} />)}
+        </div>
+        <div className="mock-axis"><span>Seg</span><span>Ter</span><span>Qua</span><span>Qui</span><span>Sex</span><span>Sáb</span><span>Dom</span></div>
+        <div className="mock-workout"><span>Treino de hoje</span><strong>Upper body</strong><small>Exercícios · séries · cargas</small></div>
+      </div>
+      <div className="fit-phone">
+        <div className="phone-notch" />
+        <span className="phone-label">O teu treino</span>
+        <strong>Push day</strong>
+        <div className="phone-line"><span>Supino inclinado</span><b>3 × 8</b></div>
+        <div className="phone-line"><span>Press militar</span><b>3 × 10</b></div>
+        <div className="phone-line"><span>Elevações laterais</span><b>3 × 12</b></div>
+        <div className="phone-button">Registar série <span>+</span></div>
+      </div>
+      <span className="visual-note">Ilustração conceptual · dados fictícios</span>
+    </div>
+  );
+}
+
+function MadeiraPreview() {
+  return (
+    <div className="project-preview madeira-preview" role="img" aria-label="Ilustração conceptual de um guia turístico com roteiro de Madeira">
+      <div className="guide-window">
+        <div className="guide-map">
+          <div className="map-land">
+            {Array.from({ length: 6 }, (_, index) => <span className="map-contour" key={index} style={{ "--i": index } as React.CSSProperties} />)}
+            <span className="map-pin pin-one" />
+            <span className="map-pin pin-two" />
+            <span className="map-pin pin-three" />
+          </div>
+          <span className="map-name">MADEIRA</span>
+          <span className="map-compass">N ↑</span>
+        </div>
+        <div className="guide-panel">
+          <span className="guide-kicker">O teu roteiro</span>
+          <strong>3 dias na ilha</strong>
+          <div className="itinerary"><i /><div><b>Funchal</b><small>Cidade e cultura</small></div></div>
+          <div className="itinerary"><i /><div><b>Encumeada</b><small>Montanha e natureza</small></div></div>
+          <div className="itinerary"><i /><div><b>Porto Moniz</b><small>Costa e paisagem</small></div></div>
+          <span className="guide-button">Explorar roteiro →</span>
+        </div>
+      </div>
+      <span className="visual-note">Ilustração conceptual · roteiro ilustrativo</span>
+    </div>
+  );
+}
+
+function TechTags({ stack }: { stack: string[] }) {
+  return <ul className="tags" aria-label="Tecnologias">{stack.map(tech => <li key={tech}>{tech}</li>)}</ul>;
+}
+
+function Details({ project }: { project: Project }) {
+  return <details className="project-details"><summary>Notas técnicas <span aria-hidden="true">+</span></summary><p>{project.details}</p></details>;
+}
+
+const symbols: Record<Project["visual"], string> = {
+  fittrack: "↗", madeira: "⌖", game: "◈", market: "▦", football: "◎", airport: "✈", clinic: "✚", portfolio: "&lt;/&gt;",
+};
 
 export function Projects() {
-  const { projetos } = siteContent;
-
   return (
-    <section id="projetos" className="fade-in-section mx-auto max-w-6xl px-6 py-20" aria-labelledby="projetos-title">
-      <h2 id="projetos-title" className="text-2xl font-bold text-slate-900 md:text-3xl dark:text-slate-100">
-        {projetos.titulo}
-      </h2>
-      <div className="mt-7 grid gap-5 md:grid-cols-3">
-        {projetos.lista.map((projeto) => (
-          <article
-            key={projeto.titulo}
-            className="rounded-xl border border-slate-200 bg-white/90 p-5 shadow-sm transition hover:-translate-y-1 hover:shadow-md dark:border-slate-700 dark:bg-slate-900/80"
-          >
-            <h3 className="text-lg font-semibold text-slate-900 dark:text-slate-100">{projeto.titulo}</h3>
-            <p className="mt-3 text-sm leading-relaxed text-slate-700 dark:text-slate-300">{projeto.descricao}</p>
-            <p className="mt-3 text-sm text-slate-600 dark:text-slate-400">
-              <span className="font-semibold text-slate-800 dark:text-slate-200">Tecnologias:</span> {projeto.stack.join(", ")}
-            </p>
-            <a
-              className="mt-5 inline-block text-sm font-semibold text-sky-700 transition hover:text-sky-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500 dark:text-sky-400 dark:hover:text-sky-300"
-              href={projeto.githubUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={`Abrir o repositório do projeto ${projeto.titulo} no GitHub`}
-            >
-              Ver no GitHub
-            </a>
+    <section id="projetos" className="wrap section" aria-labelledby="projects-title">
+      <div className="section-heading reveal">
+        <div><p className="eyebrow">Projetos pessoais</p><h2 id="projects-title">Em construção<span>.</span></h2></div>
+        <p>Ideias que se transformam em aplicações. O que estou a desenvolver e o que aprendi pelo caminho.</p>
+      </div>
+      <div className="featured-grid">
+        {featured.map(project => (
+          <article className="featured-card reveal" key={project.title}>
+            {project.visual === "fittrack" ? <FitTrackPreview /> : <MadeiraPreview />}
+            <div className="project-content">
+              <p className="project-status"><span className="status-dot" />{project.status}</p>
+              <h3>{project.title}</h3>
+              <p className="project-subtitle">{project.subtitle}</p>
+              <p className="project-description">{project.description}</p>
+              <TechTags stack={project.stack} />
+              <Details project={project} />
+            </div>
+          </article>
+        ))}
+      </div>
+      <div className="section-heading academic-heading reveal">
+        <div><p className="eyebrow">Universidade e outros projetos</p><h2>Mais trabalho<span>.</span></h2></div>
+        <a className="text-link" href="https://github.com/luisdiogo15?tab=repositories" target="_blank" rel="noopener noreferrer">Repositórios públicos <span aria-hidden="true">↗</span></a>
+      </div>
+      <div className="academic-grid">
+        {academic.map(project => (
+          <article className="academic-card reveal" key={project.title}>
+            <div className="academic-card-top">
+              <span className={"project-symbol symbol-" + project.visual} aria-hidden="true">{project.visual === "portfolio" ? "</>" : symbols[project.visual]}</span>
+              {project.url && <a className="project-arrow" href={project.url} target="_blank" rel="noopener noreferrer" aria-label={"Ver código de " + project.title}>↗</a>}
+            </div>
+            <p className="academic-status">{project.status}</p>
+            <h3>{project.title}</h3>
+            <p className="academic-subtitle">{project.subtitle}</p>
+            <p className="project-description">{project.description}</p>
+            <TechTags stack={project.stack} />
+            <Details project={project} />
+            {project.url && <a className="text-link code-link" href={project.url} target="_blank" rel="noopener noreferrer">Ver código <span aria-hidden="true">↗</span></a>}
           </article>
         ))}
       </div>

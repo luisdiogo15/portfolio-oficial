@@ -1,30 +1,22 @@
-import { siteContent } from "../data/siteContent";
 import { ThemeToggle } from "./ThemeToggle";
+import { links } from "../data/siteContent";
 
 export function NavBar() {
   return (
-    <header className="fixed inset-x-0 top-0 z-50 border-b border-slate-200/70 bg-white/85 backdrop-blur-md dark:border-slate-800/70 dark:bg-slate-950/80">
-      <nav className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-6 py-4" aria-label="Navegação principal">
-        <a
-          href="#home"
-          className="text-sm font-semibold tracking-wide text-slate-900 transition hover:text-slate-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500 dark:text-slate-100 dark:hover:text-slate-300"
-        >
-          Luís Sousa
+    <header className="site-header">
+      <a className="skip-link" href="#projetos">Saltar para os projetos</a>
+      <nav className="wrap nav" aria-label="Navegação principal">
+        <a className="brand" href="#home" aria-label="Luís Diogo — início">
+          <span className="brand-mark" aria-hidden="true">ld<span>.</span></span>
+          <span className="brand-name">Luís Diogo</span>
         </a>
-
-        <div className="flex items-center gap-3">
-          <ul className="flex flex-wrap items-center justify-end gap-4 text-sm">
-            {siteContent.nav.map((item) => (
-              <li key={item.href}>
-                <a
-                  className="text-slate-700 transition hover:text-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500 dark:text-slate-300 dark:hover:text-white"
-                  href={item.href}
-                >
-                  {item.label}
-                </a>
-              </li>
-            ))}
-          </ul>
+        <div className="nav-links">
+          <a href="#projetos">Projetos</a>
+          <a href="#sobre">Sobre</a>
+          <a href="#contacto">Contacto</a>
+        </div>
+        <div className="nav-actions">
+          <a className="nav-github" href={links.github} target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
           <ThemeToggle />
         </div>
       </nav>

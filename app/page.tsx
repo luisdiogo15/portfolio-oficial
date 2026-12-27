@@ -4,20 +4,20 @@ import { Footer } from "./components/Footer";
 import { Hero } from "./components/Hero";
 import { NavBar } from "./components/NavBar";
 import { Projects } from "./components/Projects";
-import { Skills } from "./components/Skills";
+import { ScrollMotion } from "./components/ScrollMotion";
 
 export default function Home() {
   return (
     <>
       <NavBar />
-      <main className="mx-auto pb-8">
+      <main>
         <Hero />
-        <About />
-        <Skills />
         <Projects />
+        <About />
         <Contact />
       </main>
       <Footer />
+      <ScrollMotion />
     </>
   );
 }

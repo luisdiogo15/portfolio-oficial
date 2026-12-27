@@ -1,78 +1,104 @@
-export type Projeto = {
-  titulo: string;
+export type Project = {
+  title: string;
+  subtitle: string;
+  description: string;
   stack: string[];
-  descricao: string;
-  githubUrl: string;
+  status: string;
+  details: string;
+  url?: string;
+  visual: "fittrack" | "madeira" | "game" | "football" | "market" | "airport" | "clinic" | "portfolio";
 };
 
-export const siteContent = {
-  nav: [
-    { label: "Início", href: "#home" },
-    { label: "Sobre", href: "#sobre" },
-    { label: "Competências", href: "#skills" },
-    { label: "Projetos", href: "#projetos" },
-    { label: "Contacto", href: "#contacto" },
-  ],
-  hero: {
-  saudacao: "Olá, sou o Luís Diogo",
-  titulo: "Estudante de Engenharia Informática focado em construir projetos reais e funcionais",
-  descricao:
-    "Tenho 18 anos e estou a iniciar o meu percurso na área da tecnologia. Este site é o meu portfólio, onde partilho os projetos que vou desenvolvendo ao longo da universidade e da minha evolução pessoal.",
-  ctaPrincipal: { label: "Ver projetos", href: "#projetos" },
-  ctaSecundario: { label: "Falar comigo", href: "#contacto" },
-  },
-  sobre: {
-  titulo: "Sobre mim",
-  conteudo:
-    "Sou estudante de Engenharia Informática na Universidade da Madeira. Tenho interesse por programação, desenvolvimento de software e tecnologia em geral. Fora dos estudos, gosto de treinar no ginásio e de me desafiar constantemente a aprender e evoluir. Neste portefólio apresento alguns dos projetos e competências que tenho desenvolvido ao longo do meu percurso académico.",
-  },
-    skills: {
-      titulo: "Competências",
-      lista: [
-        "TypeScript",
-        "React",
-        "Next.js",
-        "Tailwind CSS",
-        "Python",
-        "FastAPI",
-        "C++",
-        "Git",
-  ],
-},
-
-  projetos: {
-    titulo: "Projetos",
-    lista: [
-      {
-        titulo: "Portefólio Pessoal Full-Stack",
-        stack: ["Next.js", "TypeScript", "FastAPI", "Python", "Resend"],
-        descricao:
-          "Site pessoal desenvolvido com Next.js e TypeScript, com backend em FastAPI, formulário de contacto funcional e envio real de emails através da Resend API.",
-        githubUrl: "https://github.com/luisdiogo15/portfolio-oficial.git",
-      },
-      {
-        titulo: "Simulador EDA FC",
-        stack: ["C++", "Structs", "Arrays Dinâmicos", "Ficheiros"],
-        descricao:
-          "Projeto académico em C++ que simula a gestão de uma equipa de futebol, incluindo plantel, titulares, suplentes, jornadas, lesões, castigos, transferências e gravação de dados.",
-        githubUrl: "https://github.com/luisdiogo15/EDA_Cpp.git",
-      },
-
-{
-        titulo: "SuperEDA — Gestão de Supermercado",
-        stack: ["C++", "Listas Ligadas", "Árvores BST", "Ficheiros"],
-        descricao:
-          "Projeto académico em C++ que simula o funcionamento de um supermercado, incluindo gestão de stock, setores, campanhas, vendas, armazém e registo de produtos vendidos.",
-        githubUrl: "https://github.com/luisdiogo15/EDA_Projeto2_SuperEDA.git",
-      },
-    ] as Projeto[],
-  },
-  contacto: {
-    titulo: "Contacto",
-    descricao:
-      "Se tens uma ideia ou oportunidade, envia uma mensagem. Respondo com brevidade.",
-  },
-  footer: {
-    texto: "© 2026 Luís Sousa. Todos os direitos reservados.",
-  },
+export const links = {
+  github: "https://github.com/luisdiogo15",
+  linkedin: "https://www.linkedin.com/in/lu%C3%ADs-sousa-a10a863b5/",
+  email: "skytek634@gmail.com",
 };
+
+export const featured: Project[] = [
+  {
+    title: "FitTrack",
+    subtitle: "Treino, em evolução.",
+    description: "Uma aplicação pessoal para organizar treinos, registar séries, repetições, cargas e descansos e acompanhar o progresso ao longo do tempo, pensada para o iPhone.",
+    stack: ["Next.js", "TypeScript", "FastAPI", "PostgreSQL", "IndexedDB", "Docker"],
+    status: "Em desenvolvimento · Piloto privado",
+    details: "O projeto explora uma arquitetura full-stack com PWA, funcionamento offline e testes automatizados. Os dados e o código não estão disponíveis publicamente.",
+    visual: "fittrack",
+  },
+  {
+    title: "Madeira Tourist Guide",
+    subtitle: "Explorar a ilha de outra forma.",
+    description: "Um planeador turístico desenvolvido em colaboração com Rodrigo Abreu, para criar roteiros na Madeira adaptados à duração da viagem, aos interesses e ao transporte.",
+    stack: ["JavaScript", "HTML", "CSS", "Docker"],
+    status: "Em desenvolvimento · Projeto colaborativo",
+    details: "O protótipo suporta cinco idiomas. O objetivo é transformar informação dispersa sobre a ilha num itinerário simples e útil. O código permanece privado.",
+    visual: "madeira",
+  },
+];
+
+export const academic: Project[] = [
+  {
+    title: "Agentes ZIG & ZAG",
+    subtitle: "Jogo de plataformas cooperativo",
+    description: "Jogo local a dois jogadores, com três níveis e mecânicas que exigem cooperação.",
+    stack: ["Java", "Greenfoot"],
+    status: "Projeto académico · Código público",
+    details: "Inclui movimento, salto, gravidade, progressão de níveis e gestão de vidas.",
+    url: "https://github.com/luisdiogo15/projeto_poo_1",
+    visual: "game",
+  },
+  {
+    title: "SuperEDA",
+    subtitle: "Simulador de supermercado",
+    description: "Gestão de stock, setores, campanhas, armazém e vendas, utilizando estruturas de dados em C++.",
+    stack: ["C++", "Listas ligadas", "BST"],
+    status: "Projeto académico · Código público",
+    details: "Em grupo, trabalhei na simulação por ciclos, registo de vendas em árvores de pesquisa binária e controlo do programa.",
+    url: "https://github.com/luisdiogo15/EDA_Projeto2_SuperEDA",
+    visual: "market",
+  },
+  {
+    title: "EDA FC",
+    subtitle: "Gestão de um clube de futebol",
+    description: "Simulação de plantel, tática, jornadas e gestão de uma equipa durante a época.",
+    stack: ["C++", "Arrays dinâmicos", "Ficheiros"],
+    status: "Projeto académico · Código público",
+    details: "Em grupo, trabalhei nas estruturas de dados, operações sobre arrays dinâmicos e funções auxiliares.",
+    url: "https://github.com/luisdiogo15/EDA_Cpp",
+    visual: "football",
+  },
+  {
+    title: "Simulador de Aeroporto",
+    subtitle: "Simulação orientada a objetos",
+    description: "Aplicação Java em grupo para simular aviões, voos, pistas e portas de embarque.",
+    stack: ["Java", "POO"],
+    status: "Projeto académico · Código privado",
+    details: "Projeto de programação orientada a objetos, centrado na organização das entidades e das regras de simulação.",
+    visual: "airport",
+  },
+  {
+    title: "Gestão de clínica pediátrica",
+    subtitle: "Aplicação web com base de dados",
+    description: "Projeto em grupo para gerir registos e avaliações com uma base de dados relacional.",
+    stack: ["PHP", "MariaDB", "Docker"],
+    status: "Projeto académico · Código privado",
+    details: "Aplicação desenvolvida no contexto de sistemas de gestão de bases de dados.",
+    visual: "clinic",
+  },
+  {
+    title: "Portefólio pessoal",
+    subtitle: "Este site",
+    description: "Um espaço para documentar o meu percurso, mostrar projetos e estabelecer contacto.",
+    stack: ["Next.js", "React", "TypeScript", "CSS"],
+    status: "Projeto pessoal · Código público",
+    details: "Interface responsiva, conteúdo centralizado, temas claro e escuro, sem necessidade de um servidor de email para navegar ou estabelecer contacto.",
+    url: "https://github.com/luisdiogo15/portfolio-oficial",
+    visual: "portfolio",
+  },
+];
+
+export const skills = [
+  { title: "Linguagens", items: ["Python", "Java", "C++", "JavaScript", "TypeScript", "PHP", "SQL"] },
+  { title: "Desenvolvimento web", items: ["HTML", "CSS", "React", "Next.js", "Tailwind CSS", "FastAPI"] },
+  { title: "Dados e infraestrutura", items: ["PostgreSQL", "MariaDB", "IndexedDB", "Docker", "Git", "GitHub"] },
+];
