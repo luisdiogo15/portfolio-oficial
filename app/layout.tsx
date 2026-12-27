@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import "./project-previews.css";
 
 const title = "Luís Diogo — Engenharia Informática";
 const description = "Portefólio de Luís Diogo, estudante de Engenharia Informática na Universidade da Madeira. Projetos, desenvolvimento de software e contacto.";
