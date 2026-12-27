@@ -20,8 +20,8 @@ export function NavBar({ language }: { language: Language }) {
         <div className="nav-actions">
           <a className="nav-github" href={links.github} target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
           <div className="language-switch" role="group" aria-label={tr(language, "Idioma", "Language")}>
-            <Link href="/" hrefLang="pt-PT" lang="pt-PT" data-language="pt" aria-label="Português" aria-current={language === "pt" ? "page" : undefined}>PT</Link>
-            <Link href="/en" hrefLang="en" lang="en" data-language="en" aria-label="English" aria-current={language === "en" ? "page" : undefined}>EN</Link>
+            <Link href="/pt" hrefLang="pt-PT" lang="pt-PT" data-language="pt" aria-label="Português" aria-current={language === "pt" ? "page" : undefined}>PT</Link>
+            <Link href="/" hrefLang="en" lang="en" data-language="en" aria-label="English" aria-current={language === "en" ? "page" : undefined}>EN</Link>
           </div>
           <ThemeToggle language={language} />
         </div>

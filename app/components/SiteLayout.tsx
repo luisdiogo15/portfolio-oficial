@@ -16,8 +16,8 @@ export function siteMetadata(language: Language): Metadata {
     description,
     icons: { icon: "/icon.svg" },
     alternates: {
-      canonical: language === "en" ? "/en" : "/",
-      languages: { "pt-PT": "/", en: "/en", "x-default": "/" },
+      canonical: language === "en" ? "/" : "/pt",
+      languages: { "pt-PT": "/pt", en: "/", "x-default": "/" },
     },
     openGraph: { title, description, type: "website", locale: language === "en" ? "en_GB" : "pt_PT" },
     twitter: { card: "summary", title, description },

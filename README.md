@@ -6,7 +6,7 @@ Portefólio pessoal de Engenharia Informática, com projetos pessoais e académi
 
 ## Tecnologias
 
-Next.js, React, TypeScript e CSS. O conteúdo dos projetos está centralizado em `app/data/siteContent.ts`, com traduções em português e inglês. O site disponibiliza as rotas estáticas `/` (português) e `/en` (inglês), com o mesmo design e seletor PT/EN. As ilustrações animadas dos projetos são conceptuais, não capturas reais das aplicações; representam os conceitos e as funcionalidades de cada projeto. Os repositórios públicos estão ligados nos cartões correspondentes; os projetos privados permanecem privados.
+Next.js, React, TypeScript e CSS. O conteúdo dos projetos está centralizado em `app/data/siteContent.ts`, com traduções em português e inglês. O site disponibiliza as rotas estáticas `/` (inglês, idioma principal) e `/pt` (português); o endereço anterior `/en` redireciona para a página inicial, com o mesmo design e seletor PT/EN. As ilustrações animadas dos projetos são conceptuais, não capturas reais das aplicações; representam os conceitos e as funcionalidades de cada projeto. Os repositórios públicos estão ligados nos cartões correspondentes; os projetos privados permanecem privados.
 
 ## Executar localmente
 
