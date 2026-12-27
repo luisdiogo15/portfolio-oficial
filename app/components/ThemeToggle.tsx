@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useSyncExternalStore } from "react";
+import { tr, type Language } from "../data/language";
 
 type Theme = "claro" | "escuro";
 const storageKey = "tema-portefolio";
@@ -24,7 +25,7 @@ function readTheme(): Theme {
   return window.matchMedia("(prefers-color-scheme: dark)").matches ? "escuro" : "claro";
 }
 const serverTheme = (): Theme => "claro";
-export function ThemeToggle() {
+export function ThemeToggle({ language }: { language: Language }) {
   const theme = useSyncExternalStore(subscribe, readTheme, serverTheme);
   useEffect(() => {
     document.documentElement.classList.toggle("dark", readTheme() === "escuro");
@@ -40,8 +41,8 @@ export function ThemeToggle() {
   }
   return (
     <button className="theme-toggle" type="button" onClick={toggle}
-      aria-label={theme === "escuro" ? "Ativar tema claro" : "Ativar tema escuro"}
-      title={theme === "escuro" ? "Ativar tema claro" : "Ativar tema escuro"}>
+      aria-label={theme === "escuro" ? tr(language, "Ativar tema claro", "Switch to light theme") : tr(language, "Ativar tema escuro", "Switch to dark theme")}
+      title={theme === "escuro" ? tr(language, "Ativar tema claro", "Switch to light theme") : tr(language, "Ativar tema escuro", "Switch to dark theme")}>
       <span aria-hidden="true">{theme === "escuro" ? "☀" : "☾"}</span>
     </button>
   );

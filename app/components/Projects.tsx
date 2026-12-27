@@ -1,111 +1,99 @@
-import { academic, featured, type Project } from "../data/siteContent";
+import { academic, featured, localiseProject, type Project } from "../data/siteContent";
+import { AcademicPreview } from "./AcademicPreview";
+import { tr, type Language } from "../data/language";
 
-function FitTrackPreview() {
+function FitTrackPreview({ language }: { language: Language }) {
   return (
-    <div className="project-preview fit-preview" aria-label="Ilustração conceptual da aplicação FitTrack" role="img">
-      <div className="fit-window">
-        <div className="mock-top"><strong>fit<span>track.</span></strong><span>Treino</span></div>
-        <div className="mock-caption">A tua evolução</div>
-        <div className="mock-chart">
-          {[32, 45, 37, 64, 53, 78, 91].map((value, i) => <i key={i} style={{ "--bar-height": value + "%" } as React.CSSProperties} />)}
+    <div className="project-preview fit-cover" role="img" aria-label={tr(language, "Representação do treino FitTrack: séries confirmadas, tempo de treino, descanso e registo de repetições e carga. Dados de exemplo.", "FitTrack workout illustration: completed sets, workout duration, rest time, and rep and weight logging. Example data.")}>
+      <div className="fit-cover-copy">
+        <span className="cover-mono">{tr(language, "FitTrack / Treino", "FitTrack / Workout")}</span>
+        <strong>{tr(language, "Cada série", "Every set")}<br />{tr(language, "conta.", "counts.")}</strong>
+        <div className="fit-wave" aria-hidden="true">
+          {[30, 42, 37, 56, 49, 75, 65, 87, 100].map((h,i) => <i key={i} style={{ "--h": h + "%", "--index": i } as React.CSSProperties} />)}
         </div>
-        <div className="mock-axis"><span>Seg</span><span>Ter</span><span>Qua</span><span>Qui</span><span>Sex</span><span>Sáb</span><span>Dom</span></div>
-        <div className="mock-workout"><span>Treino de hoje</span><strong>Upper body</strong><small>Exercícios · séries · cargas</small></div>
+        <small>{tr(language, "Registo de treino · dados fictícios", "Workout log · sample data")}</small>
       </div>
-      <div className="fit-phone">
-        <div className="phone-notch" />
-        <span className="phone-label">O teu treino</span>
-        <strong>Push day</strong>
-        <div className="phone-line"><span>Supino inclinado</span><b>3 × 8</b></div>
-        <div className="phone-line"><span>Press militar</span><b>3 × 10</b></div>
-        <div className="phone-line"><span>Elevações laterais</span><b>3 × 12</b></div>
-        <div className="phone-button">Registar série <span>+</span></div>
+      <div className="fit-device">
+        <div className="fit-device-top"><b>FitTrack<span>.</span></b><small>{tr(language, "Treino", "Workout")}</small></div>
+        <div className="fit-session">
+          <span>{tr(language, "Em curso", "In progress")}</span><strong>{tr(language, "Treino de força", "Strength training")}</strong>
+          <div className="fit-stats"><div><small>{tr(language, "Séries confirmadas", "Sets completed")}</small><b className="fit-count">2 / 3</b></div><div><small>{tr(language, "Descanso", "Rest")}</small><b>01:30</b></div></div>
+        </div>
+        <div className="fit-set">
+          <b>{tr(language, "Supino inclinado", "Incline press")}</b><span>{tr(language, "Série 3 · Por realizar", "Set 3 · Pending")}</span>
+          <div className="fit-fields"><div><small>{tr(language, "Repetições", "Reps")}</small><strong>8</strong></div><div><small>{tr(language, "Carga (kg)", "Weight (kg)")}</small><strong>20</strong></div></div>
+          <div className="fit-confirm">{tr(language, "Confirmar série 3", "Log set 3")} <span>✓</span></div>
+        </div>
+        <div className="fit-device-nav"><span>{tr(language, "Treino", "Workout")}</span><span>{tr(language, "Planos", "Plans")}</span><span>{tr(language, "Histórico", "History")}</span></div>
       </div>
-      <span className="visual-note">Ilustração conceptual · dados fictícios</span>
     </div>
   );
 }
 
-function MadeiraPreview() {
+function MadeiraPreview({ language }: { language: Language }) {
   return (
-    <div className="project-preview madeira-preview" role="img" aria-label="Ilustração conceptual de um guia turístico com roteiro de Madeira">
-      <div className="guide-window">
-        <div className="guide-map">
-          <div className="map-land">
-            {Array.from({ length: 6 }, (_, index) => <span className="map-contour" key={index} style={{ "--i": index } as React.CSSProperties} />)}
-            <span className="map-pin pin-one" />
-            <span className="map-pin pin-two" />
-            <span className="map-pin pin-three" />
-          </div>
-          <span className="map-name">MADEIRA</span>
-          <span className="map-compass">N ↑</span>
-        </div>
-        <div className="guide-panel">
-          <span className="guide-kicker">O teu roteiro</span>
-          <strong>3 dias na ilha</strong>
-          <div className="itinerary"><i /><div><b>Funchal</b><small>Cidade e cultura</small></div></div>
-          <div className="itinerary"><i /><div><b>Encumeada</b><small>Montanha e natureza</small></div></div>
-          <div className="itinerary"><i /><div><b>Porto Moniz</b><small>Costa e paisagem</small></div></div>
-          <span className="guide-button">Explorar roteiro →</span>
-        </div>
+    <div className="project-preview madeira-cover" role="img" aria-label={tr(language, "Fotografia real da Ponta de São Lourenço utilizada no Madeira Tourist Guide, com representação do planeador e dos filtros do guia.", "A real photograph of Ponta de São Lourenço used in the Madeira Tourist Guide, alongside an illustration of the planner and filters.")}>
+      <div className="madeira-photo" aria-hidden="true" />
+      <div className="madeira-cover-title"><span>Madeira Tourist Guide</span><strong>{tr(language, "A Madeira", "Madeira")}<br />{tr(language, "ao teu ritmo.", "at your pace.")}</strong></div>
+      <div className="madeira-planner">
+        <span className="planner-heading">{tr(language, "Planear a minha viagem", "Plan my trip")}</span>
+        <div className="planner-filter"><small>{tr(language, "Duração", "Duration")}</small><b>{tr(language, "4 dias", "4 days")}</b></div>
+        <div className="planner-filter"><small>{tr(language, "Interesses", "Interests")}</small><b>{tr(language, "Natureza", "Nature")}</b></div>
+        <div className="planner-filter"><small>{tr(language, "Transporte", "Transport")}</small><b>{tr(language, "Sem carro", "No car")}</b></div>
+        <div className="planner-result"><span>{tr(language, "Roteiro personalizado", "Custom itinerary")}</span><b>{tr(language, "Ver roteiro →", "View itinerary →")}</b></div>
       </div>
-      <span className="visual-note">Ilustração conceptual · roteiro ilustrativo</span>
+      <span className="visual-note">{tr(language, "Ponta de São Lourenço · Colin Watts / Unsplash · roteiro ilustrativo", "Ponta de São Lourenço · Colin Watts / Unsplash · example itinerary")}</span>
     </div>
   );
 }
 
-function TechTags({ stack }: { stack: string[] }) {
-  return <ul className="tags" aria-label="Tecnologias">{stack.map(tech => <li key={tech}>{tech}</li>)}</ul>;
+function TechTags({ stack, language }: { stack: string[]; language: Language }) {
+  return <ul className="tags" aria-label={tr(language, "Tecnologias", "Technologies")}>{stack.map(tech => <li key={tech}>{tech}</li>)}</ul>;
 }
 
-function Details({ project }: { project: Project }) {
-  return <details className="project-details"><summary>Notas técnicas <span aria-hidden="true">+</span></summary><p>{project.details}</p></details>;
+function Details({ project, language }: { project: Project; language: Language }) {
+  return <details className="project-details"><summary>{tr(language, "Notas técnicas", "Technical notes")} <span aria-hidden="true">+</span></summary><p>{project.details}</p></details>;
 }
 
-const symbols: Record<Project["visual"], string> = {
-  fittrack: "↗", madeira: "⌖", game: "◈", market: "▦", football: "◎", airport: "✈", clinic: "✚", portfolio: "&lt;/&gt;",
-};
-
-export function Projects() {
+export function Projects({ language }: { language: Language }) {
   return (
     <section id="projetos" className="wrap section" aria-labelledby="projects-title">
       <div className="section-heading reveal">
-        <div><p className="eyebrow">Projetos pessoais</p><h2 id="projects-title">Em construção<span>.</span></h2></div>
-        <p>Ideias que se transformam em aplicações. O que estou a desenvolver e o que aprendi pelo caminho.</p>
+        <div><h2 id="projects-title">{tr(language, "Projetos selecionados", "Selected projects")}</h2></div>
+        <p>{tr(language, "Projetos pessoais em desenvolvimento.", "Personal projects in development.")}</p>
       </div>
       <div className="featured-grid">
-        {featured.map(project => (
-          <article className="featured-card reveal" key={project.title}>
-            {project.visual === "fittrack" ? <FitTrackPreview /> : <MadeiraPreview />}
+        {featured.map(item => localiseProject(item, language)).map(project => (
+          <article className="featured-card reveal" data-visual={project.visual} key={project.title}>
+            {project.visual === "fittrack" ? <FitTrackPreview language={language} /> : <MadeiraPreview language={language} />}
             <div className="project-content">
               <p className="project-status"><span className="status-dot" />{project.status}</p>
               <h3>{project.title}</h3>
               <p className="project-subtitle">{project.subtitle}</p>
               <p className="project-description">{project.description}</p>
-              <TechTags stack={project.stack} />
-              <Details project={project} />
+              <TechTags stack={project.stack} language={language} />
+              <Details project={project} language={language} />
             </div>
           </article>
         ))}
       </div>
       <div className="section-heading academic-heading reveal">
-        <div><p className="eyebrow">Universidade e outros projetos</p><h2>Mais trabalho<span>.</span></h2></div>
-        <a className="text-link" href="https://github.com/luisdiogo15?tab=repositories" target="_blank" rel="noopener noreferrer">Repositórios públicos <span aria-hidden="true">↗</span></a>
+        <div><h2>{tr(language, "Projetos académicos", "Academic projects")}</h2></div>
+        <a className="text-link" href="https://github.com/luisdiogo15?tab=repositories" target="_blank" rel="noopener noreferrer">{tr(language, "Repositórios públicos", "Public repositories")} <span aria-hidden="true">↗</span></a>
       </div>
       <div className="academic-grid">
-        {academic.map(project => (
-          <article className="academic-card reveal" key={project.title}>
-            <div className="academic-card-top">
-              <span className={"project-symbol symbol-" + project.visual} aria-hidden="true">{project.visual === "portfolio" ? "</>" : symbols[project.visual]}</span>
-              {project.url && <a className="project-arrow" href={project.url} target="_blank" rel="noopener noreferrer" aria-label={"Ver código de " + project.title}>↗</a>}
+        {academic.map(item => localiseProject(item, language)).map(project => (
+          <article className="academic-card reveal" data-visual={project.visual} key={project.title}>
+            <AcademicPreview visual={project.visual} language={language} />
+            <div className="academic-content">
+              <p className="academic-status">{project.status}</p>
+              <h3>{project.title}</h3>
+              <p className="academic-subtitle">{project.subtitle}</p>
+              <p className="project-description">{project.description}</p>
+              <TechTags stack={project.stack} language={language} />
+              <Details project={project} language={language} />
+              {project.url && <a className="text-link code-link" href={project.url} target="_blank" rel="noopener noreferrer" aria-label={tr(language, "Ver código de ", "View source code for ") + project.title}>{tr(language, "Ver código", "View code")} <span aria-hidden="true">↗</span></a>}
             </div>
-            <p className="academic-status">{project.status}</p>
-            <h3>{project.title}</h3>
-            <p className="academic-subtitle">{project.subtitle}</p>
-            <p className="project-description">{project.description}</p>
-            <TechTags stack={project.stack} />
-            <Details project={project} />
-            {project.url && <a className="text-link code-link" href={project.url} target="_blank" rel="noopener noreferrer">Ver código <span aria-hidden="true">↗</span></a>}
           </article>
         ))}
       </div>
