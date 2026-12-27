@@ -102,3 +102,78 @@ export const skills = [
   { title: "Desenvolvimento web", items: ["HTML", "CSS", "React", "Next.js", "Tailwind CSS", "FastAPI"] },
   { title: "Dados e infraestrutura", items: ["PostgreSQL", "MariaDB", "IndexedDB", "Docker", "Git", "GitHub"] },
 ];
+
+type ProjectTranslation = Pick<Project, "title" | "subtitle" | "description" | "status" | "details">;
+
+const projectEnglish: Record<Project["visual"], ProjectTranslation> = {
+  fittrack: {
+    title: "FitTrack",
+    subtitle: "Training, in progress.",
+    description: "A personal iPhone-focused app for organising workouts, logging sets, reps, weights and rest periods, and tracking progress over time.",
+    status: "In development · Private pilot",
+    details: "The project explores a full-stack architecture, a PWA, offline functionality and automated tests. The data and source code are not publicly available.",
+  },
+  madeira: {
+    title: "Madeira Tourist Guide",
+    subtitle: "A different way to explore the island.",
+    description: "A travel planner developed with Rodrigo Abreu to create Madeira itineraries tailored to trip duration, interests and transport.",
+    status: "In development · Collaborative project",
+    details: "The prototype supports five languages. The goal is to turn scattered information about the island into a simple, useful itinerary. The source code remains private.",
+  },
+  game: {
+    title: "Agents ZIG & ZAG",
+    subtitle: "Cooperative platform game",
+    description: "A local two-player game with three levels and mechanics that require cooperation.",
+    status: "Academic project · Public source code",
+    details: "Includes movement, jumping, gravity, level progression and life management.",
+  },
+  market: {
+    title: "SuperEDA",
+    subtitle: "Supermarket simulator",
+    description: "Stock, department, promotion, warehouse and sales management using data structures in C++.",
+    status: "Academic project · Public source code",
+    details: "As part of a team, I worked on cycle-based simulation, recording sales in binary search trees and program control.",
+  },
+  football: {
+    title: "EDA FC",
+    subtitle: "Football club management",
+    description: "Simulation of a squad, tactics, fixtures and team management throughout the season.",
+    status: "Academic project · Public source code",
+    details: "As part of a team, I worked on data structures, dynamic array operations and utility functions.",
+  },
+  airport: {
+    title: "Airport Simulator",
+    subtitle: "Object-oriented simulation",
+    description: "A team-built Java application simulating aircraft, flights, runways and boarding gates.",
+    status: "Academic project · Private source code",
+    details: "An object-oriented programming project focused on organising entities and simulation rules.",
+  },
+  clinic: {
+    title: "Paediatric Clinic Management",
+    subtitle: "Database-backed web application",
+    description: "A team project for managing records and assessments using a relational database.",
+    status: "Academic project · Private source code",
+    details: "An application developed for a database management systems course.",
+  },
+  portfolio: {
+    title: "Personal Portfolio",
+    subtitle: "This website",
+    description: "A space to document my journey, showcase projects and connect with others.",
+    status: "Personal project · Public source code",
+    details: "Responsive interface, centralised content, light and dark themes, with no email server required to browse or get in touch.",
+  },
+};
+
+export function localiseProject(project: Project, language: import("./language").Language): Project {
+  if (language === "pt") return project;
+  return {
+    ...project,
+    ...projectEnglish[project.visual],
+    stack: project.stack.map(tech => ({ "Listas ligadas": "Linked lists", "Arrays dinâmicos": "Dynamic arrays", "Ficheiros": "Files", "POO": "OOP" } as Record<string, string>)[tech] ?? tech),
+  };
+}
+
+export function localiseSkills(language: import("./language").Language) {
+  const titles = ["Languages", "Web development", "Data and infrastructure"];
+  return skills.map((group, i) => ({ ...group, title: language === "en" ? titles[i] : group.title }));
+}
