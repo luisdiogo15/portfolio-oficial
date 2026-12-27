@@ -1,16 +1,20 @@
-import { siteContent } from "../data/siteContent";
-
+import { Skills } from "./Skills";
 export function About() {
-  const { sobre } = siteContent;
-
   return (
-    <section id="sobre" className="fade-in-section mx-auto max-w-6xl px-6 py-20" aria-labelledby="sobre-title">
-      <div className="rounded-2xl border border-slate-200/80 bg-white/80 p-8 shadow-sm backdrop-blur dark:border-slate-800 dark:bg-slate-900/70">
-        <h2 id="sobre-title" className="text-2xl font-bold text-slate-900 md:text-3xl dark:text-slate-100">
-          {sobre.titulo}
-        </h2>
-        <p className="mt-5 max-w-3xl text-base leading-relaxed text-slate-700 dark:text-slate-300">{sobre.conteudo}</p>
+    <section id="sobre" className="wrap section about-section" aria-labelledby="about-title">
+      <div className="about-grid reveal">
+        <div>
+          <p className="eyebrow">Sobre mim</p>
+          <h2 id="about-title">Aprender.<br />Construir.<br /><span>Melhorar.</span></h2>
+        </div>
+        <div className="about-copy">
+          <p className="about-lead">Sou estudante de Engenharia Informática na Universidade da Madeira.</p>
+          <p>Tenho interesse em desenvolvimento full-stack, inteligência artificial e na criação de produtos digitais. Gosto de compreender o que acontece por trás de cada aplicação, desde a interface à API e à base de dados.</p>
+          <p>Fora do código, gosto de treinar e de me desafiar a evoluir. O meu objetivo é continuar a aprender através de projetos reais, que resolvam problemas e sejam úteis para as pessoas.</p>
+          <div className="education"><span className="education-dot" aria-hidden="true">↳</span><div><strong>Licenciatura em Engenharia Informática</strong><span>Universidade da Madeira · Em curso</span></div></div>
+        </div>
       </div>
+      <Skills />
     </section>
   );
 }
