@@ -10,6 +10,12 @@ Portefólio pessoal de Engenharia Informática, com projetos pessoais e académi
 
 Next.js, React, TypeScript e CSS. O conteúdo dos projetos está centralizado em `app/data/siteContent.ts`, com traduções em português e inglês. O site disponibiliza as rotas estáticas `/` (inglês, idioma principal) e `/pt` (português); o endereço anterior `/en` redireciona para a página inicial, com o mesmo design e seletor PT/EN. As ilustrações animadas dos projetos são conceptuais, não capturas reais das aplicações; representam os conceitos e as funcionalidades de cada projeto. Os repositórios públicos estão ligados nos cartões correspondentes; os projetos privados permanecem privados.
 
+## Decisões técnicas
+
+- Os projetos e as traduções partilham um modelo em TypeScript (`app/data/siteContent.ts`), evitando duplicar a informação entre idiomas.
+- As rotas estáticas por idioma mantêm os endereços partilháveis; a rota antiga `/en` é redirecionada na configuração do Next.js.
+- O site não depende de um backend para apresentar conteúdo ou iniciar um contacto. As animações conceptuais pertencem à apresentação e não simulam resultados reais.
+
 ## Executar localmente
 
 ```sh
@@ -20,9 +26,12 @@ npm run dev
 Abre [localhost:3000](http://localhost:3000). Para validar:
 
 ```sh
+node --test tests/*.test.mjs
 npm run lint
 npm run build
 ```
+
+Os [testes de conteúdo](tests/content.test.mjs) verificam a consistência dos projetos e ligações nos dois idiomas. O [workflow CI](.github/workflows/ci.yml) executa esses testes, o linter e o build de produção, sem publicar o site por si próprio.
 
 ## Publicação
 
