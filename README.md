@@ -1,3 +1,5 @@
+<img src="docs/readme-banner.svg" width="100%" alt="Luís Diogo — Portefólio pessoal; composição editorial animada">
+
 # Luís Diogo · Portefólio
 
 Portefólio pessoal de Engenharia Informática, com projetos pessoais e académicos, competências e contacto.
