@@ -1,3 +1,4 @@
+import { BrandMark } from "./BrandMark";
 import type { Project } from "../data/siteContent";
 import { tr, type Language } from "../data/language";
 
@@ -82,7 +83,7 @@ function PortfolioScene({ language }: { language: Language }) {
   return (
     <>
       <div className="portfolio-editor"><div className="editor-bar"><i /><i /><i /><span>page.tsx</span></div><div className="editor-code"><span><i /> <b>function</b> Page() {"{"}</span><span className="indent">return (</span><span className="indent-two">&lt;Project /&gt;</span><span className="indent">);</span><span>{"}"}</span><b className="editor-cursor" /></div></div>
-      <div className="portfolio-browser"><div className="browser-bar"><i /><i /><i /><span>{tr(language, "Portefólio", "Portfolio")}</span></div><div className="browser-hero"><span /><span /><b>LD<span>.</span></b></div><div className="browser-projects"><i /><i /><i /></div></div>
+      <div className="portfolio-browser"><div className="browser-bar"><i /><i /><i /><span>{tr(language, "Portefólio", "Portfolio")}</span></div><div className="browser-hero"><span /><span /><div className="browser-monogram"><BrandMark /></div></div><div className="browser-projects"><i /><i /><i /></div></div>
       <div className="portfolio-footer"><span>React</span><span>→</span><span>Interface</span></div>
     </>
   );

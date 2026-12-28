@@ -1,3 +1,4 @@
+import { BrandMark } from "./BrandMark";
 import { links } from "../data/siteContent";
 import { tr, type Language } from "../data/language";
 
@@ -18,7 +19,7 @@ function Ecosystem({ language }: { language: Language }) {
         {areas.map((area) => (
           <div className={`ecosystem-link area-${area.id}`} key={area.id}><i /></div>
         ))}
-        <div className="ecosystem-core"><span>ld<span>.</span></span></div>
+        <div className="ecosystem-core"><BrandMark /></div>
         {areas.map((area) => (
           <div className={`ecosystem-node area-${area.id}`} key={area.id}>
             <span className={`ecosystem-icon icon-${area.id}`}>

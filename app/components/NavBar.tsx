@@ -1,3 +1,4 @@
+import { BrandMark } from "./BrandMark";
 import Link from "next/link";
 import { ThemeToggle } from "./ThemeToggle";
 import { links } from "../data/siteContent";
@@ -9,7 +10,7 @@ export function NavBar({ language }: { language: Language }) {
       <a className="skip-link" href="#projetos">{tr(language, "Saltar para os projetos", "Skip to projects")}</a>
       <nav className="wrap nav" aria-label={tr(language, "Navegação principal", "Main navigation")}>
         <a className="brand" href="#home" aria-label={tr(language, "Luís Diogo — início", "Luís Diogo — home")}>
-          <span className="brand-mark" aria-hidden="true">ld<span>.</span></span>
+          <span className="brand-mark" aria-hidden="true"><BrandMark /></span>
           <span className="brand-name">Luís Diogo</span>
         </a>
         <div className="nav-links">

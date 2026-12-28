@@ -14,7 +14,7 @@ export function siteMetadata(language: Language): Metadata {
     metadataBase: new URL("https://portfolio-oficial-three.vercel.app"),
     title,
     description,
-    icons: { icon: "/icon.svg" },
+    icons: { icon: "/icon.svg?v=ld" },
     alternates: {
       canonical: language === "en" ? "/" : "/pt",
       languages: { "pt-PT": "/pt", en: "/", "x-default": "/" },
